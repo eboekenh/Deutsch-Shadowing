@@ -30,10 +30,8 @@
             border-radius: 4px;
         }
     </style>
-<style id="_ltcss">#_ltbar{position:fixed;top:14px;right:16px;z-index:99999;display:flex;border-radius:8px;overflow:hidden;border:1.5px solid #6366f1;box-shadow:0 2px 10px rgba(0,0,0,.22);font-family:system-ui,sans-serif;}._ltb{padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;border:none;background:#f8fafc;color:#6366f1;transition:.15s;}._ltb.on{background:#6366f1;color:#fff;}._ltb:hover:not(.on){background:#ede9fe;}</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-rose-500 selection:text-white">
-<div id="_ltbar"><button class="_ltb on" id="_ltbTR" onclick="_sl('tr')">TR</button><button class="_ltb" id="_ltbEN" onclick="_sl('en')">EN</button></div>
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 hidden transition-all duration-300">
@@ -124,7 +122,7 @@
                     </button>
                     <button data-preset="1" class="w-full text-left bg-slate-950 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-rose-500/40 transition flex items-center justify-between group">
                         <div>
-                            <span class="text-[10px] font-extrabold text-rose-400 uppercase tracking-widest block font-bold">A2 - Giving Feedback (From Image 1783006761602.jpeg!)</span>
+                            <span class="text-[10px] font-extrabold text-rose-400 uppercase tracking-widest block font-bold">A2 - Giving Feedback</span>
                             <span class="text-sm font-medium text-white">"Es freut mich sehr, dass dir die Folge gefallen hat."</span>
                         </div>
                         <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500 group-hover:text-rose-400 transition"></i>
@@ -203,7 +201,7 @@
                 <div id="progress-bar-fill" class="bg-gradient-to-r from-red-500 via-rose-500 to-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
             </div>
 
-            <!-- Sentence Display Cards (Matched with 1783006761602.jpeg) -->
+            <!-- Sentence display cards -->
             <div class="space-y-4">
                 
                 <!-- CARD 1: ORIGINALSATZ -->
@@ -377,7 +375,7 @@
 
     <script>
         // SECURE DESCRIPTOR KEYS
-        const apiKey = ""; // API key is auto-injected during runtime operations
+        const apiKey = ''; // Not set: the demo speaks with the browser voice
 
         // STATIC OFF-LINE LESSON DATABASE
         const PRESETS = [
@@ -1224,6 +1222,5 @@
             lucide.createIcons();
         };
     </script>
-<script id="_ltjs">(function(){var l=localStorage.getItem('_l')||'tr';function ap(x){document.documentElement.lang=x;document.documentElement.classList.toggle('lang-en',x==='en');var bT=document.getElementById('_ltbTR'),bE=document.getElementById('_ltbEN');if(bT)bT.className='_ltb'+(x==='tr'?' on':'');if(bE)bE.className='_ltb'+(x==='en'?' on':'');document.querySelectorAll('[data-i18n]').forEach(function(e){var v=(window._i18n&&window._i18n[x]||{})[e.dataset.i18n];if(v){if((e.tagName==='INPUT'||e.tagName==='TEXTAREA')&&'placeholder'in e)e.placeholder=v;else e.innerHTML=v;}});localStorage.setItem('_l',x);}window._sl=ap;document.addEventListener('DOMContentLoaded',function(){ap(l);});})();</script>
 </body>
 </html>
