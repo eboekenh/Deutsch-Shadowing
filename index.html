@@ -30,6 +30,11 @@
             border-radius: 4px;
         }
     </style>
+    <style>
+        .lang-switch { display: inline-flex; flex-shrink: 0; border: 1px solid #475569; border-radius: 8px; overflow: hidden; background: #0f172a; }
+        .lang-switch button { padding: 6px 12px; font-size: 12px; font-weight: 700; border: 0; background: none; color: #e2e8f0; cursor: pointer; }
+        .lang-switch button[aria-pressed="true"] { background: #be123c; color: #fff; }
+    </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-rose-500 selection:text-white">
 
@@ -61,7 +66,7 @@
 
     <!-- Header -->
     <header class="border-b border-slate-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
-        <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center space-x-3">
                 <div class="relative flex space-x-0.5 bg-slate-900 p-2 rounded-xl border border-slate-800">
                     <span class="w-2.5 h-6 bg-black rounded-sm"></span>
@@ -75,6 +80,7 @@
                     <p class="text-[10px] uppercase tracking-wider text-rose-500 font-extrabold">German Shadowing Station</p>
                 </div>
             </div>
+            <div class="lang-switch" style="margin-left:auto" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button></div>
             <button id="btn-restart" class="text-xs hidden flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white transition">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Reset Session
             </button>
@@ -191,7 +197,7 @@
             <!-- Progress Info -->
             <div class="flex justify-between items-center bg-slate-900/60 p-4 rounded-xl border border-slate-800">
                 <span class="text-xs uppercase tracking-wider font-semibold text-slate-400">
-                    Syllables: <span id="practice-topic" class="text-rose-400 font-bold">-</span>
+                    Lesson: <span id="practice-topic" class="text-rose-400 font-bold">-</span>
                 </span>
                 <span id="practice-progress" class="text-xs font-bold text-slate-300">0 / 0 Sentences</span>
             </div>
@@ -330,7 +336,7 @@
                     <!-- Download 1: Only My Voice -->
                     <button id="btn-dl-only-me" class="w-full bg-slate-950 hover:bg-slate-900 p-3 rounded-xl border border-slate-800 text-left flex items-center justify-between transition group">
                         <div>
-                            <span class="text-xs font-bold text-white block">1. Sadece Benim Sesim (Only Me)</span>
+                            <span class="text-xs font-bold text-white block">1. Only my voice</span>
                             <span class="text-[10px] text-slate-400 mt-0.5 block">Merges all of your spoken sentence recordings sequentially.</span>
                         </div>
                         <i data-lucide="download" class="w-4 h-4 text-rose-500 group-hover:scale-110 transition"></i>
@@ -339,7 +345,7 @@
                     <!-- Download 2: Sequential Comparative -->
                     <button id="btn-dl-sequential" class="w-full bg-slate-950 hover:bg-slate-900 p-3 rounded-xl border border-slate-800 text-left flex items-center justify-between transition group">
                         <div>
-                            <span class="text-xs font-bold text-white block">2. Önce Kadın Sesi, Sonra Ben (Sequential)</span>
+                            <span class="text-xs font-bold text-white block">2. Teacher first, then me</span>
                             <span class="text-[10px] text-slate-400 mt-0.5 block">Plays original instructor statement followed instantly by your performance.</span>
                         </div>
                         <i data-lucide="download" class="w-4 h-4 text-rose-500 group-hover:scale-110 transition"></i>
@@ -348,7 +354,7 @@
                     <!-- Download 3: Overlaid Stereo Contrast -->
                     <button id="btn-dl-overlaid" class="w-full bg-gradient-to-r from-rose-950/20 to-slate-950 hover:from-rose-950/30 p-3 rounded-xl border border-rose-900/30 text-left flex items-center justify-between transition group">
                         <div>
-                            <span class="text-xs font-bold text-rose-300 block">3. Üst Üste Eşzamanlı Stereo-Miks (Overlaid)</span>
+                            <span class="text-xs font-bold text-rose-300 block">3. Both voices at once (stereo)</span>
                             <span class="text-[10px] text-rose-400 mt-0.5 block font-medium">Native guide in left channel, your voice in right channel simultaneously!</span>
                         </div>
                         <i data-lucide="download" class="w-4 h-4 text-amber-400 group-hover:scale-110 transition"></i>
@@ -374,6 +380,184 @@
     <audio id="audio-player" class="hidden"></audio>
 
     <script>
+        // --- Interface language ---
+        // The English text on the page is the key. Text without an entry stays
+        // as it is, so German examples and the learner's own input never change.
+        const LANG_KEY = 'deutsch_imitator_lang';
+        const BASE_LANG = 'en';
+        const TRANSLATIONS = {
+            de: {
+                "Success!": "Fertig!",
+                "Reset Training Session?": "Übung zurücksetzen?",
+                "Your current progress and all recorded audio files in this session will be permanently deleted. Are you sure?": "Dein Fortschritt und alle Aufnahmen dieser Übung werden endgültig gelöscht. Bist du sicher?",
+                "Cancel": "Abbrechen",
+                "Reset": "Zurücksetzen",
+                "German Shadowing Station": "Deutsch sprechen mit Shadowing",
+                "Reset Session": "Zurücksetzen",
+                "German ⇄ English": "Deutsch ⇄ Englisch",
+                "Perfect Your German Accent": "Verbessere deine deutsche Aussprache",
+                "Shadow tailored German sentences containing pronunciation marks, word connections, and coaching tips. Record yourself and download comparative stereo-contrast mixes!": "Sprich deutsche Sätze nach, mit Hinweisen zu Betonung, Wortverbindungen und Aussprache. Nimm dich auf und lade den Vergleich mit dem Original herunter!",
+                "Preset Lessons": "Fertige Lektionen",
+                "Generate with AI": "Mit KI erstellen",
+                "Add Custom Text": "Eigener Text",
+                "Select a Pronunciation Level": "Wähle ein Niveau",
+                "A1 - Greetings & Meeting People": "A1: Begrüßen & Kennenlernen",
+                "A2 - Giving Feedback": "A2: Rückmeldung geben",
+                "B1 - Workplace & Business Communication": "B1: Kommunikation im Beruf",
+                "German Level": "Deutschniveau",
+                "Topic / Theme": "Thema",
+                "Daily Conversation": "Alltagsgespräche",
+                "Job Interview & Career": "Vorstellungsgespräch & Beruf",
+                "At the Cafe & Restaurant": "Im Café & Restaurant",
+                "Travel and Directions": "Reisen und Wegbeschreibung",
+                "Hobbies and Social Life": "Hobbys und Freunde",
+                "Generate Practice Sentences": "Übungssätze erstellen",
+                "Generating...": "Wird erstellt ...",
+                "Custom German Paragraph": "Eigener deutscher Text",
+                "Paste a custom German sentence or story. Our AI coach will automatically segment it and extract phonetic spellings, word connections, and coaching tips...": "Füge einen deutschen Satz oder Text ein. Die KI teilt ihn in Sätze und ergänzt Lautschrift, Wortverbindungen und Tipps ...",
+                "Analyze Text & Begin": "Text analysieren & starten",
+                "Analyzing Text...": "Text wird analysiert ...",
+                "English translation loads here...": "Hier erscheint die englische Übersetzung ...",
+                "German sentence loads here...": "Hier erscheint der deutsche Satz ...",
+                "Pronunciation guide tips and details...": "Hier erscheinen Tipps zur Aussprache ...",
+                "Speed Rate:": "Tempo:",
+                "Play Native Audio": "Original anhören",
+                "Play Native Voice": "Original anhören",
+                "Buffering...": "Lädt ...",
+                "Your Shadowing Performance": "Deine Aufnahme",
+                "Listen to the native voice, then press record to replicate the pitch!": "Hör dir das Original an, nimm dich dann auf und sprich es möglichst genau nach!",
+                "Speech recorded. Play it back to evaluate!": "Aufnahme fertig. Hör sie dir an!",
+                "Previous": "Zurück",
+                "Next": "Weiter",
+                "Complete Session": "Übung beenden",
+                "Shadowing Completed!": "Übung geschafft!",
+                "You completed your practice run. Now download and inspect your performance utilizing our advanced mixing pipelines:": "Du bist mit allen Sätzen fertig. Lade deine Aufnahmen herunter und hör dir den Vergleich an:",
+                "Session Summary": "Zusammenfassung",
+                "Detailed Audio Analytics": "Deine Sätze",
+                "Get Your Shadowing Mix": "Aufnahmen herunterladen",
+                "1. Only my voice": "1. Nur meine Stimme",
+                "Merges all of your spoken sentence recordings sequentially.": "Alle deine Aufnahmen nacheinander.",
+                "2. Teacher first, then me": "2. Erst das Original, dann ich",
+                "Plays original instructor statement followed instantly by your performance.": "Erst das Original, direkt danach deine Aufnahme.",
+                "3. Both voices at once (stereo)": "3. Beide Stimmen gleichzeitig (Stereo)",
+                "Native guide in left channel, your voice in right channel simultaneously!": "Links das Original, rechts deine Stimme.",
+                "Start New Training Block": "Neue Übung starten",
+                "© 2026 Deutsch Imitator - Ultimate Pronunciation & Accent Training.": "© 2026 Deutsch Imitator. Aussprache üben mit Shadowing.",
+                "The 'h' in 'heute' is clearly voiced. The 'eu' diphthong matches an English 'oy' as in 'boy'.": "Das „h“ in „heute“ wird deutlich gesprochen. Das „eu“ klingt wie „oi“.",
+                "The 'eu' in freut sounds like 'oi'. The 'h' in sehr is silent and elongates the 'e' before it.": "Das „eu“ in „freut“ klingt wie „oi“. Das „h“ in „sehr“ ist stumm und macht das „e“ davor lang.",
+                "Preset Practice": "Fertige Lektion",
+                "My Custom text": "Eigener Text",
+                "Practice loaded! Replicate the accent.": "Die Übung ist bereit. Sprich die Sätze nach!",
+                "Failed to reach Gemini. Please check your internet connection.": "Gemini ist nicht erreichbar. Bitte prüfe deine Internetverbindung.",
+                "Please enter some German text to analyze.": "Bitte gib zuerst einen deutschen Text ein.",
+                "AI Text Analysis failed. Using preset fallback greetings.": "Die KI Analyse hat nicht geklappt. Du übst mit einer fertigen Lektion.",
+                "Your environment does not support audio synthesis fallback.": "Dein Browser unterstützt keine Sprachausgabe.",
+                "Microphone permission denied.": "Kein Zugriff auf das Mikrofon.",
+                "Playing your recording...": "Deine Aufnahme wird abgespielt ...",
+                "Recorded": "Aufgenommen",
+                "Skipped": "Übersprungen",
+                "Please record your pronunciation before exporting.": "Nimm dich zuerst auf, dann kannst du herunterladen.",
+                "Generating voice tracks sequential export...": "Deine Aufnahmen werden zusammengefügt ...",
+                "Speech file successfully prepared!": "Die Datei ist fertig!",
+                "Could not merge tracks.": "Die Aufnahmen konnten nicht zusammengefügt werden.",
+                "Please complete at least one recording to match.": "Nimm zuerst mindestens einen Satz auf.",
+                "Compiling sequential dual voice model...": "Original und Aufnahme werden zusammengefügt ...",
+                "Sequential track successfully exported!": "Die Datei ist fertig!",
+                "Conversion processing failed.": "Die Datei konnte nicht erstellt werden.",
+                "Please capture speech to perform a Stereo Shadow Mix.": "Nimm zuerst mindestens einen Satz auf.",
+                "Composing Overlaid Stereo Contrast Mix...": "Der Stereovergleich wird erstellt ...",
+                "Stereo Shadow Mix compiled successfully!": "Die Datei ist fertig!",
+                "Could not generate stereo mix.": "Der Stereovergleich konnte nicht erstellt werden.",
+                "Lesson:": "Übung:",
+                "German 'w' is always voiced as an English 'v'. The 'ä' in 'nächsten' is long.": "Das „w“ in „wir“ ist stimmhaft wie in „Vase“. Das „ä“ in „nächsten“ ist lang.",
+                "Deutsch Imitator - German Shadowing Station": "Deutsch Imitator: Aussprache üben",
+            },
+        };
+        // For text with numbers or names in it. "$1" is copied, "{1}" is translated.
+        const PATTERNS = {
+            de: [
+                [/^(\d+ \/ \d+) Sentences?$/, "Satz $1"],
+                [/^Accent recorded for sentence (\d+)$/, "Satz $1 ist aufgenommen"],
+            ],
+        };
+        const sourceText = new WeakMap();
+        const shownText = new WeakMap();
+        const ATTRIBUTES = ['placeholder', 'title', 'aria-label'];
+        const attributes = new WeakMap();
+        let uiLang = BASE_LANG;
+
+        function translate(text) {
+            const key = text.trim().replace(/\s+/g, ' ');
+            if (uiLang === BASE_LANG || !key) return text;
+            let result = TRANSLATIONS[uiLang][key];
+            if (result === undefined) {
+                const rule = PATTERNS[uiLang].find(([pattern]) => pattern.test(key));
+                if (!rule) return text;
+                const groups = key.match(rule[0]);
+                result = rule[1].replace(/\$(\d)/g, (_, n) => groups[n]).replace(/\{(\d)\}/g, (_, n) => translate(groups[n]));
+            }
+            const lead = /^[.,:)]/.test(result) ? '' : text.match(/^\s*/)[0];
+            return lead + result + text.match(/\s*$/)[0];
+        }
+
+        function translateText(node) {
+            if (['SCRIPT', 'STYLE', 'TEXTAREA'].includes(node.parentNode?.nodeName)) return;
+            // Text that the app changed itself becomes the new source.
+            if (node.nodeValue !== shownText.get(node)) sourceText.set(node, node.nodeValue);
+            const text = translate(sourceText.get(node));
+            shownText.set(node, text);
+            if (node.nodeValue !== text) node.nodeValue = text;
+        }
+
+        function translateAttributes(element) {
+            const known = attributes.get(element) || {};
+            attributes.set(element, known);
+            for (const name of ATTRIBUTES) {
+                const current = element.getAttribute(name);
+                if (current === null) continue;
+                if (current !== known[name]?.shown) known[name] = { source: current };
+                known[name].shown = translate(known[name].source);
+                if (current !== known[name].shown) element.setAttribute(name, known[name].shown);
+            }
+        }
+
+        function translateTree(root) {
+            if (root.nodeType === Node.TEXT_NODE) return translateText(root);
+            if (root.nodeType !== Node.ELEMENT_NODE) return;
+            translateAttributes(root);
+            root.querySelectorAll('[placeholder], [title], [aria-label]').forEach(translateAttributes);
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) translateText(walker.currentNode);
+        }
+
+        const pageTitle = document.title;
+        function setLanguage(lang) {
+            uiLang = lang;
+            try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked */ }
+            document.documentElement.lang = lang;
+            document.title = translate(pageTitle);
+            document.querySelectorAll('.lang-switch button').forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+            });
+            translateTree(document.body);
+        }
+
+        function initLanguage() {
+            let saved = null;
+            try { saved = localStorage.getItem(LANG_KEY); } catch (e) { /* storage blocked */ }
+            const known = [BASE_LANG, ...Object.keys(TRANSLATIONS)];
+            const browser = navigator.language.slice(0, 2).toLowerCase();
+            document.querySelectorAll('.lang-switch button').forEach(button => {
+                button.addEventListener('click', () => setLanguage(button.dataset.lang));
+            });
+            setLanguage([saved, browser, 'en'].find(lang => known.includes(lang)));
+            new MutationObserver(changes => changes.forEach(change => {
+                if (change.type === 'characterData') translateText(change.target);
+                else if (change.type === 'attributes') translateAttributes(change.target);
+                else change.addedNodes.forEach(translateTree);
+            })).observe(document.body, { childList: true, characterData: true, subtree: true, attributeFilter: ATTRIBUTES });
+        }
+
         // SECURE DESCRIPTOR KEYS
         const apiKey = ''; // Not set: the demo speaks with the browser voice
 
@@ -403,7 +587,7 @@
                     english: "We should complete the project by next Monday.",
                     phonetic: "viir_ZOL-ten_dass_pro-YEKT_biss_NÄCH-sten_MOON-taag_AB-shlii-sen.",
                     connections: "Wir + sollten + das + Projekt + bis + nächsten + Montag + abschließen",
-                    tips: "German 'w' is always voiced as an English 'v'. The vocalized 'ä' in 'nächsten' is short and open."
+                    tips: "German 'w' is always voiced as an English 'v'. The 'ä' in 'nächsten' is long."
                 }
             ]
         ];
@@ -1219,6 +1403,7 @@
         }
 
         window.onload = function() {
+            initLanguage();
             lucide.createIcons();
         };
     </script>

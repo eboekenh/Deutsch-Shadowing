@@ -1,6 +1,6 @@
 # Deutsch Imitator
 
-Practise German pronunciation by shadowing: listen to a sentence, repeat it and compare your recording. The interface is in English.
+Practise German pronunciation by shadowing: listen to a sentence, repeat it and compare your recording. The interface is available in English and German.
 
 **Live demo:** https://deutschimitatorwunder.netlify.app
 
