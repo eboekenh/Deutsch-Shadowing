@@ -98,49 +98,53 @@
                     Perfect Your German Accent
                 </h2>
                 <p class="text-slate-400 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
-                    Shadow tailored German sentences containing pronunciation marks, word connections, and coaching tips. Record yourself and download comparative stereo-contrast mixes!
+                    Practise realistic German texts and all German sounds. Listen, repeat, record yourself and compare.
                 </p>
             </div>
 
             <!-- Mode Selection Tabs -->
             <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
                 <button id="tab-presets" class="flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow">
-                    <i data-lucide="book-open" class="w-4 h-4"></i> Preset Lessons
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Texts
                 </button>
-                <button id="tab-ai" class="flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-950/60">
+                <button id="tab-sounds" class="flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-950/60">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i> Letters & Sounds
+                </button>
+                <button id="tab-ai" class="hidden flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-950/60">
                     <i data-lucide="sparkles" class="w-4 h-4"></i> Generate with AI
                 </button>
                 <button id="tab-custom" class="flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-950/60">
-                    <i data-lucide="plus" class="w-4 h-4"></i> Add Custom Text
+                    <i data-lucide="plus" class="w-4 h-4"></i> My Text
                 </button>
             </div>
 
             <!-- Preset Lessons Panel -->
             <div id="panel-presets" class="bg-slate-900/40 rounded-2xl border border-slate-800/80 p-6 space-y-4">
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Select a Pronunciation Level</h3>
-                <div class="grid grid-cols-1 gap-3">
-                    <button data-preset="0" class="w-full text-left bg-slate-950 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-rose-500/40 transition flex items-center justify-between group">
-                        <div>
-                            <span class="text-[10px] font-extrabold text-rose-400 uppercase tracking-widest block">A1 - Greetings & Meeting People</span>
-                            <span class="text-sm font-medium text-white">"Hallo, wie geht es dir heute?"</span>
-                        </div>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500 group-hover:text-rose-400 transition"></i>
-                    </button>
-                    <button data-preset="1" class="w-full text-left bg-slate-950 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-rose-500/40 transition flex items-center justify-between group">
-                        <div>
-                            <span class="text-[10px] font-extrabold text-rose-400 uppercase tracking-widest block font-bold">A2 - Giving Feedback</span>
-                            <span class="text-sm font-medium text-white">"Es freut mich sehr, dass dir die Folge gefallen hat."</span>
-                        </div>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500 group-hover:text-rose-400 transition"></i>
-                    </button>
-                    <button data-preset="2" class="w-full text-left bg-slate-950 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-rose-500/40 transition flex items-center justify-between group">
-                        <div>
-                            <span class="text-[10px] font-extrabold text-rose-400 uppercase tracking-widest block">B1 - Workplace & Business Communication</span>
-                            <span class="text-sm font-medium text-white">"Wir sollten das Projekt bis nächsten Montag abschließen."</span>
-                        </div>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500 group-hover:text-rose-400 transition"></i>
-                    </button>
+                <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Choose a text</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">Practise sentence by sentence. At the end, read the whole text aloud in one go.</p>
+                <div id="lesson-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Letters & Sounds Panel -->
+            <div id="panel-sounds" class="hidden space-y-6">
+                <div class="bg-slate-900/40 rounded-2xl border border-slate-800/80 p-4 md:p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white">Listening exercise</h3>
+                    <p class="text-sm text-slate-300">Which word do you hear?</p>
+                    <div class="flex flex-wrap gap-2" id="quiz-groups"></div>
+                    <button id="quiz-play" class="w-full py-3.5 rounded-xl font-bold text-sm bg-rose-700 hover:bg-rose-600 text-white flex items-center justify-center gap-2"><i data-lucide="volume-2" class="w-5 h-5"></i><span>Play the word</span></button>
+                    <div id="quiz-options" class="grid grid-cols-2 gap-3"></div>
+                    <p id="quiz-feedback" class="text-sm text-slate-200 min-h-[2.5rem]" aria-live="polite"></p>
+                    <div class="flex items-center justify-between gap-3">
+                        <span id="quiz-score" class="text-sm font-bold text-slate-300">0 / 0 correct</span>
+                        <button id="quiz-next" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-950 text-sm font-bold hover:bg-white">Next word</button>
+                    </div>
                 </div>
+                <div class="bg-slate-900/40 rounded-2xl border border-slate-800/80 p-4 md:p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white">The alphabet</h3>
+                    <p class="text-sm text-slate-300">Tap a letter. You hear its name and an example word.</p>
+                    <div id="alphabet-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2"></div>
+                </div>
+                <div id="sound-groups" class="space-y-3"></div>
             </div>
 
             <!-- AI Setup Panel -->
@@ -182,12 +186,12 @@
             <div id="panel-custom" class="hidden bg-slate-900/40 rounded-2xl border border-slate-800 p-6 md:p-8 space-y-4 shadow-xl">
                 <div class="space-y-2">
                   <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Custom German Paragraph</label>
-                  <textarea id="textarea-custom" rows="6" placeholder="Paste a custom German sentence or story. Our AI coach will automatically segment it and extract phonetic spellings, word connections, and coaching tips..." class="w-full bg-slate-950 border border-slate-850 rounded-xl p-4 text-sm md:text-base text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-rose-500 resize-none leading-relaxed"></textarea>
+                  <textarea id="textarea-custom" rows="6" placeholder="Paste a German text. You practise it sentence by sentence and then as a whole." class="w-full bg-slate-950 border border-slate-850 rounded-xl p-4 text-sm md:text-base text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-rose-500 resize-none leading-relaxed"></textarea>
                 </div>
 
                 <button id="btn-submit-custom" class="w-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 py-3.5 rounded-xl font-bold text-sm tracking-wide flex items-center justify-center gap-2 transition">
                   <i data-lucide="book-open" class="w-5 h-5"></i>
-                  Analyze Text & Begin
+                  Start practising
                 </button>
             </div>
         </section>
@@ -199,6 +203,7 @@
                 <span class="text-xs uppercase tracking-wider font-semibold text-slate-400">
                     Lesson: <span id="practice-topic" class="text-rose-400 font-bold">-</span>
                 </span>
+                <button id="btn-full" class="text-xs font-bold text-rose-300 underline underline-offset-4 px-2 py-2">Read the whole text</button>
                 <span id="practice-progress" class="text-xs font-bold text-slate-300">0 / 0 Sentences</span>
             </div>
 
@@ -222,15 +227,15 @@
                 </div>
 
                 <!-- CARD 2: AUSSPRACHE & BETONUNG -->
-                <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xl">
-                    <span class="text-[10px] uppercase tracking-widest text-blue-400 font-extrabold block mb-2">Aussprache & Betonung (_ = verbinden)</span>
+                <div id="card-phonetic" class="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xl">
+                    <span class="text-[10px] uppercase tracking-widest text-blue-400 font-extrabold block mb-2">Aussprache & Betonung (GROSS = betont, _ = verbinden, | = Pause)</span>
                     <div id="phonetic-display" class="code-font text-base md:text-lg font-bold text-slate-100 tracking-wide bg-slate-950 p-4 rounded-xl border border-slate-850/80 leading-relaxed whitespace-pre-wrap">
                         ESS_froit_MICH_seer
                     </div>
                 </div>
 
                 <!-- CARD 3: WORTVERBINDUNGEN -->
-                <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xl">
+                <div id="card-connections" class="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xl">
                     <span class="text-[10px] uppercase tracking-widest text-amber-500 font-extrabold block mb-1">Wortverbindungen</span>
                     <p id="connections-display" class="text-sm text-slate-300 font-medium leading-relaxed">
                         Es + freut + mich...
@@ -238,7 +243,7 @@
                 </div>
 
                 <!-- CARD 4: COACH-TIPPS -->
-                <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xl">
+                <div id="card-tips" class="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xl">
                     <span class="text-[10px] uppercase tracking-widest text-purple-400 font-extrabold block mb-1">Coach-Tipps</span>
                     <p id="tips-display" class="text-xs md:text-sm text-slate-400 leading-relaxed">
                         Pronunciation guide tips and details...
@@ -379,6 +384,10 @@
     <!-- Audio Tag for individual playback -->
     <audio id="audio-player" class="hidden"></audio>
 
+    <script src="lessons.js"></script>
+    <script src="sounds.js"></script>
+    <script src="audio/list.js"></script>
+    <script src="german-voice.js"></script>
     <script>
         // --- Interface language ---
         // The English text on the page is the key. Text without an entry stays
@@ -396,14 +405,25 @@
                 "Reset Session": "Zurücksetzen",
                 "German ⇄ English": "Deutsch ⇄ Englisch",
                 "Perfect Your German Accent": "Verbessere deine deutsche Aussprache",
-                "Shadow tailored German sentences containing pronunciation marks, word connections, and coaching tips. Record yourself and download comparative stereo-contrast mixes!": "Sprich deutsche Sätze nach, mit Hinweisen zu Betonung, Wortverbindungen und Aussprache. Nimm dich auf und lade den Vergleich mit dem Original herunter!",
-                "Preset Lessons": "Fertige Lektionen",
+                "Practise realistic German texts and all German sounds. Listen, repeat, record yourself and compare.": "Übe realistische Texte und alle deutschen Laute. Anhören, nachsprechen, aufnehmen und vergleichen.",
+                "Texts": "Texte",
+                "Letters & Sounds": "Laute",
+                "My Text": "Eigener",
                 "Generate with AI": "Mit KI erstellen",
-                "Add Custom Text": "Eigener Text",
-                "Select a Pronunciation Level": "Wähle ein Niveau",
-                "A1 - Greetings & Meeting People": "A1: Begrüßen & Kennenlernen",
-                "A2 - Giving Feedback": "A2: Rückmeldung geben",
-                "B1 - Workplace & Business Communication": "B1: Kommunikation im Beruf",
+                "Choose a text": "Wähle einen Text",
+                "Practise sentence by sentence. At the end, read the whole text aloud in one go.": "Übe Satz für Satz. Am Ende liest du den ganzen Text am Stück laut vor.",
+                "Listening exercise": "Hörübung",
+                "Which word do you hear?": "Welches Wort hörst du?",
+                "Play the word": "Wort anhören",
+                "Next word": "Nächstes Wort",
+                "Correct!": "Richtig!",
+                "Not quite. Tap both words and compare.": "Noch nicht. Tippe beide Wörter an und vergleiche.",
+                "The alphabet": "Das Alphabet",
+                "Tap a letter. You hear its name and an example word.": "Tippe auf einen Buchstaben. Du hörst seinen Namen und ein Beispielwort.",
+                "Repeat aloud": "Nachsprechen",
+                "Read the whole text": "Ganzen Text lesen",
+                "Whole text": "Ganzer Text",
+                "This device has no German voice. Please install one in the settings of your device.": "Auf diesem Gerät fehlt eine deutsche Stimme. Du kannst sie in den Einstellungen des Geräts hinzufügen.",
                 "German Level": "Deutschniveau",
                 "Topic / Theme": "Thema",
                 "Daily Conversation": "Alltagsgespräche",
@@ -414,8 +434,8 @@
                 "Generate Practice Sentences": "Übungssätze erstellen",
                 "Generating...": "Wird erstellt ...",
                 "Custom German Paragraph": "Eigener deutscher Text",
-                "Paste a custom German sentence or story. Our AI coach will automatically segment it and extract phonetic spellings, word connections, and coaching tips...": "Füge einen deutschen Satz oder Text ein. Die KI teilt ihn in Sätze und ergänzt Lautschrift, Wortverbindungen und Tipps ...",
-                "Analyze Text & Begin": "Text analysieren & starten",
+                "Paste a German text. You practise it sentence by sentence and then as a whole.": "Füge einen deutschen Text ein. Du übst ihn Satz für Satz und danach am Stück.",
+                "Start practising": "Übung starten",
                 "Analyzing Text...": "Text wird analysiert ...",
                 "English translation loads here...": "Hier erscheint die englische Übersetzung ...",
                 "German sentence loads here...": "Hier erscheint der deutsche Satz ...",
@@ -443,15 +463,11 @@
                 "Native guide in left channel, your voice in right channel simultaneously!": "Links das Original, rechts deine Stimme.",
                 "Start New Training Block": "Neue Übung starten",
                 "© 2026 Deutsch Imitator - Ultimate Pronunciation & Accent Training.": "© 2026 Deutsch Imitator. Aussprache üben mit Shadowing.",
-                "The 'h' in 'heute' is clearly voiced. The 'eu' diphthong matches an English 'oy' as in 'boy'.": "Das „h“ in „heute“ wird deutlich gesprochen. Das „eu“ klingt wie „oi“.",
-                "The 'eu' in freut sounds like 'oi'. The 'h' in sehr is silent and elongates the 'e' before it.": "Das „eu“ in „freut“ klingt wie „oi“. Das „h“ in „sehr“ ist stumm und macht das „e“ davor lang.",
-                "Preset Practice": "Fertige Lektion",
                 "My Custom text": "Eigener Text",
                 "Practice loaded! Replicate the accent.": "Die Übung ist bereit. Sprich die Sätze nach!",
                 "Failed to reach Gemini. Please check your internet connection.": "Gemini ist nicht erreichbar. Bitte prüfe deine Internetverbindung.",
                 "Please enter some German text to analyze.": "Bitte gib zuerst einen deutschen Text ein.",
-                "AI Text Analysis failed. Using preset fallback greetings.": "Die KI Analyse hat nicht geklappt. Du übst mit einer fertigen Lektion.",
-                "Your environment does not support audio synthesis fallback.": "Dein Browser unterstützt keine Sprachausgabe.",
+                "The AI analysis failed. You practise with a ready text.": "Die KI Analyse hat nicht geklappt. Du übst mit einer fertigen Lektion.",
                 "Microphone permission denied.": "Kein Zugriff auf das Mikrofon.",
                 "Playing your recording...": "Deine Aufnahme wird abgespielt ...",
                 "Recorded": "Aufgenommen",
@@ -469,7 +485,6 @@
                 "Stereo Shadow Mix compiled successfully!": "Die Datei ist fertig!",
                 "Could not generate stereo mix.": "Der Stereovergleich konnte nicht erstellt werden.",
                 "Lesson:": "Übung:",
-                "German 'w' is always voiced as an English 'v'. The 'ä' in 'nächsten' is long.": "Das „w“ in „wir“ ist stimmhaft wie in „Vase“. Das „ä“ in „nächsten“ ist lang.",
                 "Deutsch Imitator - German Shadowing Station": "Deutsch Imitator: Aussprache üben",
             },
         };
@@ -477,6 +492,7 @@
         const PATTERNS = {
             de: [
                 [/^(\d+ \/ \d+) Sentences?$/, "Satz $1"],
+                [/^(\d+ \/ \d+) correct$/, "$1 richtig"],
                 [/^Accent recorded for sentence (\d+)$/, "Satz $1 ist aufgenommen"],
             ],
         };
@@ -561,43 +577,13 @@
         // SECURE DESCRIPTOR KEYS
         const apiKey = ''; // Not set: the demo speaks with the browser voice
 
-        // STATIC OFF-LINE LESSON DATABASE
-        const PRESETS = [
-            [
-                {
-                    german: "Hallo, wie geht es dir heute?",
-                    english: "Hello, how are you doing today?",
-                    phonetic: "hal-LO_vii_GEET_ess_diir_HOY-te?",
-                    connections: "Hallo + wie + geht + es + dir + heute",
-                    tips: "The 'h' in 'heute' is clearly voiced. The 'eu' diphthong matches an English 'oy' as in 'boy'."
-                }
-            ],
-            [
-                {
-                    german: "Es freut mich sehr, dass dir die Folge gefallen hat.",
-                    english: "I am very glad that you liked the episode.",
-                    phonetic: "Ess_FROIT_mich_SEER | dass_DIIR_dii_FOL-ge_ge-FAL-len_HAT.",
-                    connections: "Es + freut + mich, dass + dir, die + Folge, gefallen + hat",
-                    tips: "The 'eu' in freut sounds like 'oi'. The 'h' in sehr is silent and elongates the 'e' before it."
-                }
-            ],
-            [
-                {
-                    german: "Wir sollten das Projekt bis nächsten Montag abschließen.",
-                    english: "We should complete the project by next Monday.",
-                    phonetic: "viir_ZOL-ten_dass_pro-YEKT_biss_NÄCH-sten_MOON-taag_AB-shlii-sen.",
-                    connections: "Wir + sollten + das + Projekt + bis + nächsten + Montag + abschließen",
-                    tips: "German 'w' is always voiced as an English 'v'. The 'ä' in 'nächsten' is long."
-                }
-            ]
-        ];
-
         // LOGICAL APP STATE VARIABLES
-        let textSource = 'presets'; // presets, ai, custom
+        let textSource = 'presets'; // presets, sounds, ai, custom
         let selectedLevel = 'A2';
         let selectedTopic = 'Daily Conversation';
         
-        let sentences = [...PRESETS[1]]; // Defaults to the famous sentence
+        let sentences = [];
+        let lessonTitle = '';
         let currentIndex = 0;
         let recordedChunks = {}; 
         let recordedUrls = {};   
@@ -719,35 +705,25 @@
         }
 
         // TAB SWITCHES
-        tabPresets.addEventListener('click', () => {
-            textSource = 'presets';
-            tabPresets.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow";
-            tabAi.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-955/60";
-            tabCustom.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-955/60";
-            panelPresets.classList.remove('hidden');
-            panelAi.classList.add('hidden');
-            panelCustom.classList.add('hidden');
-        });
-
-        tabAi.addEventListener('click', () => {
-            textSource = 'ai';
-            tabAi.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow";
-            tabPresets.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-955/60";
-            tabCustom.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-955/60";
-            panelAi.classList.remove('hidden');
-            panelPresets.classList.add('hidden');
-            panelCustom.classList.add('hidden');
-        });
-
-        tabCustom.addEventListener('click', () => {
-            textSource = 'custom';
-            tabCustom.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow";
-            tabPresets.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-955/60";
-            tabAi.className = "flex-1 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition text-slate-400 hover:text-white hover:bg-slate-955/60";
-            panelCustom.classList.remove('hidden');
-            panelPresets.classList.add('hidden');
-            panelAi.classList.add('hidden');
-        });
+        const TABS = {
+            presets: [tabPresets, panelPresets],
+            sounds: [document.getElementById('tab-sounds'), document.getElementById('panel-sounds')],
+            ai: [tabAi, panelAi],
+            custom: [tabCustom, panelCustom],
+        };
+        const TAB_BASE = 'flex-1 py-3 px-1 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition';
+        function openTab(name) {
+            GermanVoice.stop();
+            textSource = name;
+            for (const [key, [tab, panel]] of Object.entries(TABS)) {
+                tab.className = `${TAB_BASE} ${key === name ? 'bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow' : 'text-slate-300 hover:text-white hover:bg-slate-950/60'}`;
+                tab.setAttribute('aria-pressed', String(key === name));
+                panel.classList.toggle('hidden', key !== name);
+            }
+            tabAi.classList.toggle('hidden', !apiKey); // needs a Gemini key
+        }
+        Object.entries(TABS).forEach(([name, [tab]]) => tab.addEventListener('click', () => openTab(name)));
+        openTab('presets');
 
         // Level button triggers
         const levelButtons = document.querySelectorAll('#level-btn-container button');
@@ -761,15 +737,167 @@
             });
         });
 
-        // Preset button clicks
-        const presetButtons = document.querySelectorAll('[data-preset]');
-        presetButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = parseInt(btn.getAttribute('data-preset'));
-                sentences = [...PRESETS[id]];
+        // The content files hold German and English. English is the key for the page translation.
+        function register(text) {
+            TRANSLATIONS.de[text.en] = text.de;
+            return text.en;
+        }
+        const noGermanVoice = () => showToast('This device has no German voice. Please install one in the settings of your device.', 'error');
+        const element = (tag, className, text) => {
+            const node = document.createElement(tag);
+            node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        };
+
+        // TEXTS
+        const lessonList = document.getElementById('lesson-list');
+        LESSONS.forEach(lesson => {
+            lesson.sentences.forEach(([, , , de, en]) => register({ de, en }));
+            const button = element('button', 'w-full h-full text-left bg-slate-950 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-rose-500/40 transition');
+            button.append(
+                element('span', 'text-xs font-extrabold text-rose-300 block', lesson.level),
+                element('span', 'text-base font-bold text-white block mt-1', register(lesson.title)),
+                element('span', 'text-sm text-slate-300 block mt-1', lesson.sentences[0][0]),
+            );
+            button.addEventListener('click', () => {
+                sentences = lessonToSentences(lesson);
+                lessonTitle = lesson.title.en;
                 startPracticeSession();
             });
+            lessonList.append(button);
         });
+
+        // LETTERS AND SOUNDS
+        const wordButton = (word, meaning) => {
+            const button = element('button', 'flex-1 min-w-0 text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl px-3 py-3 transition');
+            const german = element('span', 'text-base font-bold text-white block', word);
+            german.lang = 'de';
+            button.append(german, element('span', 'text-sm text-slate-300 block', meaning));
+            button.addEventListener('click', () => GermanVoice.say(word, { onMissing: noGermanVoice }));
+            return button;
+        };
+
+        const alphabetGrid = document.getElementById('alphabet-grid');
+        ALPHABET.forEach(([letter, name, word]) => {
+            const button = element('button', 'bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-rose-500/40 rounded-xl p-3 text-center transition');
+            button.lang = 'de';
+            button.append(
+                element('span', 'text-2xl font-extrabold text-white block', letter === 'ß' ? 'ß' : `${letter} ${letter.toLowerCase()}`),
+                element('span', 'text-sm text-rose-300 font-bold block', `[${name}]`),
+                element('span', 'text-sm text-slate-300 block', word),
+            );
+            button.addEventListener('click', () => GermanVoice.say([letter, word], { onMissing: noGermanVoice }));
+            alphabetGrid.append(button);
+        });
+
+        const soundGroups = document.getElementById('sound-groups');
+        SOUND_GROUPS.forEach(group => {
+            const box = element('details', 'bg-slate-900/40 rounded-2xl border border-slate-800/80 p-4 md:p-6');
+            box.open = group.id === 'vowels';
+            box.append(element('summary', 'text-lg font-bold text-white cursor-pointer', register(group.title)),
+                element('p', 'text-sm text-slate-300 leading-relaxed mt-3', register(group.intro)));
+            group.sounds.forEach(sound => {
+                const card = element('div', 'bg-slate-950 rounded-xl border border-slate-800 p-4 mt-3 space-y-3');
+                const head = element('div', 'flex items-center justify-between gap-3');
+                const repeat = element('button', 'flex-shrink-0 text-sm font-bold text-rose-300 border border-rose-500/30 rounded-lg px-3 py-2 hover:bg-rose-600/20', 'Repeat aloud');
+                repeat.addEventListener('click', () => {
+                    sentences = soundToSteps(group, sound, 'de');
+                    lessonTitle = sound.sign;
+                    startPracticeSession();
+                });
+                head.append(element('h4', 'text-xl font-extrabold text-white', sound.sign), repeat);
+                card.append(head, element('p', 'text-sm text-slate-300 leading-relaxed', register(sound.tip)));
+                if (sound.pairs && group.labels) {
+                    const labels = element('div', 'flex gap-2 text-sm font-bold text-amber-300');
+                    group.labels.en.forEach((label, i) => labels.append(element('span', 'flex-1', register({ en: label, de: group.labels.de[i] }))));
+                    card.append(labels);
+                }
+                (sound.pairs || []).forEach(([a, b, meaningA, meaningB]) => {
+                    const row = element('div', 'flex gap-2');
+                    row.append(wordButton(a, meaningA), wordButton(b, meaningB));
+                    card.append(row);
+                });
+                if (sound.words) {
+                    const row = element('div', 'grid grid-cols-2 gap-2');
+                    sound.words.forEach(([word, meaning]) => row.append(wordButton(word, meaning)));
+                    card.append(row);
+                }
+                box.append(card);
+            });
+            soundGroups.append(box);
+        });
+
+        // Listening exercise: one word of a pair is played, the learner picks it.
+        const quiz = { group: 'vowels', pair: null, answer: '', done: false, right: 0, total: 0 };
+        const quizGroups = document.getElementById('quiz-groups');
+        const quizOptions = document.getElementById('quiz-options');
+        const quizFeedback = document.getElementById('quiz-feedback');
+        const quizScore = document.getElementById('quiz-score');
+        const quizPairs = () => SOUND_GROUPS.filter(group => group.id === quiz.group)
+            .flatMap(group => group.sounds).flatMap(sound => (sound.pairs || []).map(pair => ({ pair, sound })));
+
+        function playQuizWord() {
+            GermanVoice.say(quiz.answer, { onMissing: noGermanVoice });
+        }
+
+        function nextQuizWord(play) {
+            const choices = quizPairs().filter(item => item.pair !== quiz.pair?.pair);
+            quiz.pair = choices[Math.floor(Math.random() * choices.length)];
+            quiz.answer = quiz.pair.pair[Math.floor(Math.random() * 2)];
+            quiz.done = false;
+            quizFeedback.textContent = '';
+            quizOptions.replaceChildren(...[0, 1].map(i => {
+                const word = quiz.pair.pair[i];
+                const button = element('button', 'bg-slate-950 border-2 border-slate-700 hover:border-rose-400 rounded-xl px-3 py-4 text-center transition');
+                const german = element('span', 'text-lg font-bold text-white block', word);
+                german.lang = 'de';
+                button.append(german, element('span', 'text-sm text-slate-300 block', quiz.pair.pair[i + 2]));
+                button.dataset.word = word;
+                button.addEventListener('click', () => answerQuiz(word));
+                return button;
+            }));
+            if (play) playQuizWord();
+        }
+
+        function answerQuiz(word) {
+            if (quiz.done) return GermanVoice.say(word, { onMissing: noGermanVoice });
+            quiz.done = true;
+            quiz.total++;
+            const correct = word === quiz.answer;
+            if (correct) quiz.right++;
+            quizOptions.querySelectorAll('button').forEach(button => {
+                const isAnswer = button.dataset.word === quiz.answer;
+                if (isAnswer) button.classList.replace('border-slate-700', 'border-emerald-400');
+                else if (button.dataset.word === word) button.classList.replace('border-slate-700', 'border-amber-400');
+            });
+            quizFeedback.replaceChildren(
+                element('strong', correct ? 'text-emerald-300' : 'text-amber-300', correct ? 'Correct!' : 'Not quite. Tap both words and compare.'),
+                document.createTextNode(' '),
+                element('span', '', quiz.pair.sound.tip.en),
+            );
+            quizScore.textContent = `${quiz.right} / ${quiz.total} correct`;
+        }
+
+        SOUND_GROUPS.forEach(group => {
+            const button = element('button', '', group.title.en);
+            const paint = () => {
+                const active = quiz.group === group.id;
+                button.className = `px-3 py-2 rounded-lg text-sm font-semibold border ${active ? 'bg-amber-500 border-amber-500 text-slate-950' : 'bg-slate-950 border-slate-700 text-slate-200'}`;
+                button.setAttribute('aria-pressed', String(active));
+            };
+            button.repaint = paint;
+            button.addEventListener('click', () => {
+                quiz.group = group.id;
+                [...quizGroups.children].forEach(other => other.repaint());
+                nextQuizWord(false);
+            });
+            paint();
+            quizGroups.append(button);
+        });
+        document.getElementById('quiz-play').addEventListener('click', playQuizWord);
+        document.getElementById('quiz-next').addEventListener('click', () => nextQuizWord(true));
+        nextQuizWord(false);
 
         // Speed settings selection
         const speedButtons = document.querySelectorAll('#speed-container button');
@@ -862,6 +990,17 @@
                 return;
             }
 
+            if (!apiKey) {
+                sentences = (raw.match(/[^.!?\n]+[.!?]*/g) || []).map(text => text.trim()).filter(Boolean)
+                    .map(german => ({ german, english: '', phonetic: '', connections: '', tips: '' }));
+                if (sentences.length > 1) {
+                    const parts = sentences.map(step => step.german);
+                    sentences.push({ german: parts.join(' '), english: '', phonetic: '', connections: '', tips: '', parts });
+                }
+                startPracticeSession();
+                return;
+            }
+
             btnSubmitCustom.disabled = true;
             btnSubmitCustom.innerHTML = `<i data-lucide="refresh-cw" class="w-5 h-5 animate-spin text-white"></i><span>Analyzing Text...</span>`;
             lucide.createIcons();
@@ -905,18 +1044,20 @@
                             sentences = parsed;
                             startPracticeSession();
                             btnSubmitCustom.disabled = false;
-                            btnSubmitCustom.innerHTML = `<i data-lucide="book-open" class="w-5 h-5"></i><span>Analyze Text & Begin</span>`;
+                            btnSubmitCustom.innerHTML = `<i data-lucide="book-open" class="w-5 h-5"></i><span>Start practising</span>`;
                             lucide.createIcons();
                             return;
                         }
                     }
                 } catch(e) {
                     if (attempt === 3) {
-                        showToast("AI Text Analysis failed. Using preset fallback greetings.", "error");
-                        sentences = [...PRESETS[0]];
+                        showToast("The AI analysis failed. You practise with a ready text.", "error");
+                        sentences = lessonToSentences(LESSONS[0]);
+                        lessonTitle = LESSONS[0].title.en;
+                        textSource = 'presets';
                         startPracticeSession();
                         btnSubmitCustom.disabled = false;
-                        btnSubmitCustom.innerHTML = `<i data-lucide="book-open" class="w-5 h-5"></i><span>Analyze Text & Begin</span>`;
+                        btnSubmitCustom.innerHTML = `<i data-lucide="book-open" class="w-5 h-5"></i><span>Start practising</span>`;
                         lucide.createIcons();
                         return;
                     }
@@ -938,12 +1079,22 @@
             screenComplete.classList.add('hidden');
             btnRestart.classList.remove('hidden');
 
+            window.scrollTo({ top: 0 });
             renderCurrentSentence();
             showToast("Practice loaded! Replicate the accent.");
         }
 
+        // The last step of a text is the whole text
+        const btnFull = document.getElementById('btn-full');
+        btnFull.addEventListener('click', () => {
+            currentIndex = sentences.length - 1;
+            renderCurrentSentence();
+            window.scrollTo({ top: 0 });
+        });
+
         // Sentence renderer
         function renderCurrentSentence() {
+            GermanVoice.stop();
             const cur = sentences[currentIndex];
             germanSentence.textContent = cur.german;
             englishTranslation.textContent = cur.english;
@@ -951,8 +1102,15 @@
             connectionsDisplay.textContent = cur.connections;
             tipsDisplay.textContent = cur.tips;
 
-            practiceTopic.textContent = textSource === 'presets' ? 'Preset Practice' : (textSource === 'ai' ? selectedTopic : 'My Custom text');
-            practiceProgress.textContent = `${currentIndex + 1} / ${sentences.length} Sentence`;
+            practiceTopic.textContent = ['presets', 'sounds'].includes(textSource) ? lessonTitle : (textSource === 'ai' ? selectedTopic : 'My Custom text');
+            const whole = Boolean(cur.parts) && cur.parts.length > 2;
+            for (const [id, text] of [['card-phonetic', cur.phonetic], ['card-connections', cur.connections], ['card-tips', cur.tips]]) {
+                document.getElementById(id).classList.toggle('hidden', !text);
+            }
+            germanSentence.className = `${whole ? 'text-lg md:text-xl font-medium leading-loose' : 'text-xl md:text-2xl font-bold leading-relaxed'} text-white`;
+            englishTranslation.className = `text-sm font-semibold mt-3 ${whole ? 'text-slate-300 leading-relaxed' : 'text-rose-300'}`;
+            btnFull.classList.toggle('hidden', whole || !(sentences.at(-1).parts?.length > 2));
+            practiceProgress.textContent = whole ? 'Whole text' : (textSource === 'sounds' ? `${currentIndex + 1} / ${sentences.length}` : `${currentIndex + 1} / ${sentences.at(-1).parts?.length > 2 ? sentences.length - 1 : sentences.length} Sentence`);
             progressBarFill.style.width = `${((currentIndex + 1) / sentences.length) * 100}%`;
 
             // Navigation Button Visibility limits
@@ -980,10 +1138,27 @@
             }
         }
 
+        const partsOf = step => step.parts || [step.german];
+
+        // The teacher track for the downloads, built from the recorded files
+        async function teacherBuffer(index) {
+            const parts = partsOf(sentences[index]);
+            if (ttsBuffers[index] || !parts.every(GermanVoice.has)) return ttsBuffers[index];
+            const buffers = [];
+            for (const part of parts) {
+                const response = await fetch(GermanVoice.url(part));
+                if (!response.ok) return undefined;
+                buffers.push(await audioContext.decodeAudioData(await response.arrayBuffer()));
+            }
+            ttsBuffers[index] = mergeAudioBuffersSequential(audioContext, buffers);
+            return ttsBuffers[index];
+        }
+
         // TTS Prefetch
         async function prefetchPremiumTTS() {
             const idx = currentIndex;
-            if (ttsBuffers[idx]) return; 
+            if (ttsBuffers[idx]) return;
+            if (!apiKey || partsOf(sentences[idx]).every(GermanVoice.has)) return;
 
             const text = sentences[idx].german;
             btnSpeak.disabled = true;
@@ -1059,15 +1234,7 @@
                 source.connect(audioContext.destination);
                 source.start(0);
             } else {
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const utterance = new SpeechSynthesisUtterance(sentences[currentIndex].german);
-                    utterance.lang = 'de-DE';
-                    utterance.rate = ttsSpeed;
-                    window.speechSynthesis.speak(utterance);
-                } else {
-                    showToast("Your environment does not support audio synthesis fallback.", "error");
-                }
+                GermanVoice.say(partsOf(sentences[currentIndex]), { rate: ttsSpeed, onMissing: noGermanVoice });
             }
         });
 
@@ -1090,6 +1257,7 @@
 
         // Recording Toggle
         btnRecord.addEventListener('click', async () => {
+            GermanVoice.stop();
             initAudioCtx();
             if (!isRecording) {
                 audioChunks = [];
@@ -1150,6 +1318,7 @@
 
         // PROGRESS TERMINATION
         function finishSession() {
+            GermanVoice.stop();
             screenPractice.classList.add('hidden');
             screenComplete.classList.remove('hidden');
             btnRestart.classList.add('hidden');
@@ -1181,7 +1350,8 @@
 
         // SYSTEM RESET APIS
         function resetApp() {
-            sentences = [...PRESETS[1]];
+            GermanVoice.stop();
+            sentences = [];
             currentIndex = 0;
             recordedChunks = {};
             recordedUrls = {};
@@ -1250,8 +1420,9 @@
                 const silence = audioContext.createBuffer(1, audioContext.sampleRate * 0.4, audioContext.sampleRate);
 
                 for (let i = 0; i < sentences.length; i++) {
-                    const tts = ttsBuffers[i];
-                    const user = recordedChunks[i] ? await getAudioBufferFromBlob(audioContext, recordedChunks[i]) : null;
+                    if (!recordedChunks[i]) continue;
+                    const tts = await teacherBuffer(i);
+                    const user = await getAudioBufferFromBlob(audioContext, recordedChunks[i]);
 
                     if (tts) sequenceBuffers.push(tts);
                     if (tts && user) sequenceBuffers.push(silence);
@@ -1286,8 +1457,9 @@
                 const pairs = [];
 
                 for (let i = 0; i < sentences.length; i++) {
-                    const tts = ttsBuffers[i];
-                    const user = recordedChunks[i] ? await getAudioBufferFromBlob(audioContext, recordedChunks[i]) : null;
+                    if (!recordedChunks[i]) continue;
+                    const tts = await teacherBuffer(i);
+                    const user = await getAudioBufferFromBlob(audioContext, recordedChunks[i]);
                     
                     if (tts || user) {
                         const maxLen = Math.max(tts ? tts.length : 0, user ? user.length : 0);
